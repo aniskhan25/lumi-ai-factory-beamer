@@ -1,0 +1,271 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+
+% ==============================================
+% Simple LUMI Beamer template for beginner users
+% ==============================================
+
+% 1) Basic Beamer setup
+\usetheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=1.6cm,text margin right=1.6cm}
+
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{iftex}
+\linespread{1.08}
+
+% Portable sans-serif font setup.
+\ifPDFTeX
+  \usepackage[scaled=0.95]{helvet}
+  \renewcommand{\familydefault}{\sfdefault}
+\else
+  \usepackage{fontspec}
+  \IfFontExistsTF{Century Gothic}
+    {\setsansfont{Century Gothic}}
+    {\setsansfont{TeX Gyre Heros}}
+\fi
+
+% 2) Colors
+\definecolor{LUMIPrimary}{HTML}{2C688A}
+\definecolor{LUMISecondary}{HTML}{28C0D2}
+\definecolor{LUMILight}{HTML}{CBE9F2}
+\definecolor{LUMIGray}{HTML}{BFBFBF}
+\definecolor{BoxFill}{HTML}{EFF6F9}
+\definecolor{BoxBorder}{HTML}{B7C9D3}
+\definecolor{BeforeFill}{HTML}{F2F2F2}
+\definecolor{AfterFill}{HTML}{E9F6FB}
+
+% 3) Asset paths (change these if your files move)
+\newcommand{\TitleBackground}{bg_laif.png}
+\newcommand{\ClosingFooter}{lumi_footer.png}
+\newcommand{\LUMIMark}{lumi.png}
+\newcommand{\HeaderLogoMark}{lumi_black.png}
+
+% 4) Theme styling
+\setbeamercolor{normal text}{fg=black!90,bg=white}
+\setbeamercolor{structure}{fg=black!90}
+\setbeamercolor{frametitle}{fg=black!90,bg=white}
+\setbeamercolor{block title}{fg=white,bg=LUMIPrimary}
+\setbeamercolor{block body}{fg=black!90,bg=LUMILight}
+\setbeamercolor{itemize item}{fg=black!90}
+
+\setbeamerfont{frametitle}{size=\fontsize{18}{22},series=\mdseries,family=\sffamily}
+\setbeamerfont{normal text}{size=\fontsize{13}{16},series=\mdseries}
+\setbeamerfont{block title}{size=\fontsize{14}{18},series=\mdseries}
+\setbeamerfont{block body}{size=\fontsize{12}{16}}
+
+% Frametitle placement controls (main spacing knobs for beginners)
+\setbeamertemplate{frametitle}{
+  \vspace*{0.01\paperheight}
+  \begin{beamercolorbox}[wd=\paperwidth,leftskip=0.05\paperwidth,rightskip=0.05\paperwidth,sep=0.006\paperheight]{frametitle}
+    \usebeamerfont{frametitle}\insertframetitle
+  \end{beamercolorbox}
+}
+
+% 5) Header and footer
+\setbeamertemplate{headline}{
+  \begin{beamercolorbox}[wd=\paperwidth,ht=0.13\paperheight,dp=0ex]{normal text}
+    \vspace*{0.00\paperheight}
+    \hfill
+    \raisebox{-0.4em}{\includegraphics[height=0.05\paperheight]{\HeaderLogoMark}}\hspace{0.4em}
+    {\fontsize{12}{14}\selectfont\color{black!90}AI Factory}\hspace*{0.05\paperwidth}
+  \end{beamercolorbox}
+}
+
+\setbeamertemplate{footline}{
+  \begin{beamercolorbox}[wd=\paperwidth,ht=2.2ex,dp=1.1ex]{normal text}
+    \hfill
+    \color{LUMIGray}\scriptsize\insertframenumber{} / \inserttotalframenumber\hspace{0.03\paperwidth}
+  \end{beamercolorbox}
+}
+
+% 6) Metadata
+\title[AI Factory]{Course title}
+\subtitle{Training}
+\author{}
+\institute{}
+\date{DD--DD Month YYYY}
+
+\begin{document}
+
+% ----------------------------------------------
+% Slide 1: Title slide
+% ----------------------------------------------
+{
+  \usebackgroundtemplate{\includegraphics[width=\paperwidth,height=\paperheight]{\TitleBackground}}
+  \begin{frame}[plain]
+    \vspace*{0.02\paperheight}
+    \hspace*{0.02\paperwidth}%
+    \begin{minipage}[t]{0.58\paperwidth}
+      {\fontsize{18}{20}\selectfont\color{white}
+        \raisebox{-0.12em}{\includegraphics[height=1.05em]{\LUMIMark}}\hspace{0.35em}AI Factory
+      }
+    \end{minipage}
+
+    \vspace*{0.15\paperheight}
+    \centering
+    \begin{minipage}{0.60\paperwidth}
+      \raggedright
+      {\fontsize{14}{18}\selectfont\color{white}\insertsubtitle:\par}
+      \vspace{-0.02\paperheight}
+      {\color{red}\rule{0.12\paperwidth}{1.2pt}\par}
+      \vspace{0.01\paperheight}
+      {\fontsize{24}{28}\selectfont\color{white}\inserttitle\par}
+      \vspace{0.04\paperheight}
+      {\fontsize{10}{12}\selectfont\color{white}\insertdate\par}
+    \end{minipage}
+  \end{frame}
+}
+
+% ----------------------------------------------
+% Slide 2: Agenda
+% ----------------------------------------------
+\begin{frame}{Agenda}
+  \tableofcontents
+\end{frame}
+
+\section{Core Message}
+
+% ----------------------------------------------
+% Slide 3: Basic bullet slide
+% ----------------------------------------------
+\begin{frame}{Problem Statement}
+  \begin{itemize}
+    \item Use this for a simple message with 3-4 bullets.
+    \item Keep each bullet short and clear.
+    \item Add one key number or fact if possible.
+  \end{itemize}
+\end{frame}
+
+% ----------------------------------------------
+% Slide 4: Text + block style
+% ----------------------------------------------
+\begin{frame}{Approach}
+  \begin{block}{Method summary}
+    Write a 2-3 line explanation of your approach.
+  \end{block}
+
+  \vspace{0.8em}
+  \begin{itemize}
+    \item Input and assumptions
+    \item Workflow or model
+    \item Expected outcome
+  \end{itemize}
+\end{frame}
+
+\section{Layout Variants}
+
+% ----------------------------------------------
+% Slide 5: Two-column layout
+% ----------------------------------------------
+\begin{frame}{Two-Column Slide}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.58\textwidth}
+      \textbf{Left column (text)}\par
+      \vspace{0.4em}
+      \begin{itemize}
+        \item Key point one
+        \item Key point two
+        \item Key point three
+      \end{itemize}
+
+    \column{0.38\textwidth}
+      \centering
+      \fcolorbox{BoxBorder}{BoxFill}{
+        \parbox[c][0.50\textheight][c]{0.9\linewidth}{
+          \centering\small Image or chart placeholder
+        }
+      }
+  \end{columns}
+\end{frame}
+
+% ----------------------------------------------
+% Slide 6: Three-column comparison
+% ----------------------------------------------
+\begin{frame}{Three Options Comparison}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.31\textwidth}
+      \begin{block}{Option A}
+        \footnotesize
+        \begin{itemize}
+          \item Fast start
+          \item Lower effort
+          \item Fewer features
+        \end{itemize}
+      \end{block}
+
+    \column{0.31\textwidth}
+      \begin{block}{Option B}
+        \footnotesize
+        \begin{itemize}
+          \item Balanced plan
+          \item Medium effort
+          \item Good flexibility
+        \end{itemize}
+      \end{block}
+
+    \column{0.31\textwidth}
+      \begin{block}{Option C}
+        \footnotesize
+        \begin{itemize}
+          \item Best scale
+          \item Highest effort
+          \item Long-term fit
+        \end{itemize}
+      \end{block}
+  \end{columns}
+\end{frame}
+
+\section{Visual Slides}
+
+% ----------------------------------------------
+% Slide 7: Full-image slide
+% ----------------------------------------------
+\begin{frame}
+  \centering
+  \includegraphics[width=0.9\paperwidth,height=0.72\paperheight,keepaspectratio]{diagram.jpg}\par
+  \vspace{0.5em}
+  {\scriptsize\color{LUMIGray}Caption: Explain the figure in one sentence.}
+\end{frame}
+
+% ----------------------------------------------
+% Slide 8: Before vs After comparison
+% ----------------------------------------------
+\begin{frame}{Before vs After}
+  \setlength{\tabcolsep}{6pt}
+  \begin{tabular}{>{\centering\arraybackslash}m{0.46\textwidth} >{\centering\arraybackslash}m{0.46\textwidth}}
+    \textbf{Before} & \textbf{After} \\
+    \colorbox{BeforeFill}{\parbox[c][2.5cm][t]{0.44\textwidth}{\vspace{0.4em}\footnotesize
+      \textbullet\ Manual process\\
+      \textbullet\ Inconsistent output\\
+      \textbullet\ Slow turnaround
+    }} &
+    \colorbox{AfterFill}{\parbox[c][2.5cm][t]{0.44\textwidth}{\vspace{0.4em}\footnotesize
+      \textbullet\ Structured workflow\\
+      \textbullet\ Standardized format\\
+      \textbullet\ Faster delivery
+    }}
+  \end{tabular}
+\end{frame}
+
+\section{Closing}
+
+% ----------------------------------------------
+% Slide 9: Closing slide
+% ----------------------------------------------
+{
+  \usebackgroundtemplate{\includegraphics[width=\paperwidth,height=\paperheight]{\TitleBackground}}
+  \begin{frame}[plain]
+    \centering
+    \vspace{0.25\paperheight}
+    {\Large\color{white}\raisebox{-0.15em}{\includegraphics[height=1.0em]{\LUMIMark}}
+    \hspace{0.25em}AI Factory}\par
+    \vspace{0.7em}
+    {\large\color{white}Contact us through \href{https://lumi-supercomputer.eu}{\underline{lumi-supercomputer.eu}}}\par
+    \vspace*{\fill}
+    \makebox[\textwidth][c]{\includegraphics[width=\paperwidth]{\ClosingFooter}}
+    \vspace*{-0.34\paperheight}
+  \end{frame}
+}
+
+\end{document}
